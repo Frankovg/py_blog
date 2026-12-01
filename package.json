@@ -1,0 +1,7 @@
+{
+  "name": "fastapi-blog",
+  "private": true,
+  "scripts": {
+    "dev": "uv run fastapi dev --port 8080"
+  }
+}
