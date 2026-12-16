@@ -1,16 +1,9 @@
-from pathlib import Path
-
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from sqlalchemy.orm import DeclarativeBase
 
-# Anchor the DB to the project root so it does not depend on the working directory
-DB_PATH = Path(__file__).resolve().parents[2] / 'blog.db'
-SQLALCHEMY_DATABASE_URL = f'sqlite+aiosqlite:///{DB_PATH.as_posix()}'
+from fastapi_blog.config import settings
 
-engine = create_async_engine(
-    SQLALCHEMY_DATABASE_URL,
-    connect_args={"check_same_thread": False},
-)
+engine = create_async_engine(settings.database_url)
 
 AsyncSessionLocal = async_sessionmaker(
     engine,

@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from contextlib import asynccontextmanager
 from typing import Annotated
 
@@ -15,18 +17,13 @@ from sqlalchemy.orm import selectinload
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 import fastapi_blog.models as models
-from fastapi_blog.database import Base, engine, get_db
-from fastapi_blog.routers import users, posts
 from fastapi_blog.config import settings
-
-from pathlib import Path
+from fastapi_blog.database import engine, get_db
+from fastapi_blog.routers import users, posts
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    # Startup
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
     yield
     # Shutdown
     await engine.dispose()
