@@ -22,6 +22,12 @@ dependencies = [
     "sqlalchemy>=2.1.9",
 ]
 
+[dependency-groups]
+dev = [
+    "moto[s3]>=5.2.7",
+    "pytest>=9.2.0",
+]
+
 [project.scripts]
 fastapi-blog = "fastapi_blog:main"
 
